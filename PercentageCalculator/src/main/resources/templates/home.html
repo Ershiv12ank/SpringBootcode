@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Percentage Calculator</title>
+  <style>
+    /* Background animation */
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(-45deg, #74ebd5, #ACB6E5, #ff9a9e, #fad0c4);
+      background-size: 400% 400%;
+      animation: gradientMove 10s ease infinite;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .calculator {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(15px);
+      padding: 35px 45px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+      width: 340px;
+      text-align: center;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .calculator:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    h2 {
+      color: #fff;
+      margin-bottom: 25px;
+      font-size: 24px;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.9);
+      font-size: 15px;
+      transition: all 0.3s ease;
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus {
+      background: #fff;
+      box-shadow: 0 0 10px rgba(76, 175, 80, 0.7);
+      transform: scale(1.03);
+    }
+
+    .buttons {
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 12px 0;
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(45deg, #4CAF50, #81C784);
+      color: white;
+      font-size: 17px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    button:hover {
+      background: linear-gradient(45deg, #66BB6A, #43A047);
+      transform: scale(1.07);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    /* Floating animation */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .calculator {
+      animation: float 3s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculator">
+    <h2>✨ Percentage Calculator ✨</h2>
+    <form action="/per" method="get">
+      <input type="text" name="roll" placeholder="Enter Roll Number" required>
+      <input type="text" name="name" placeholder="Enter Your Full Name" required>
+      <input type="number" name="marks1" placeholder="Enter Marks 1" required>
+      <input type="number" name="marks2" placeholder="Enter Marks 2" required>
+      <input type="number" name="marks3" placeholder="Enter Marks 3" required>
+
+      <div class="buttons">
+        <button type="submit" name="per" value="submit">Calculate</button>
+      </div>
+    </form>
+  </div>
+
+</body>
+</html>

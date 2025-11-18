@@ -1,0 +1,95 @@
+package com.example.tts.service;
+
+import com.google.cloud.texttospeech.v1.*;
+import com.google.protobuf.ByteString;
+import org.springframework.stereotype.Service;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.nio.file.Files;
+import java.time.Instant;
+
+@Service
+public class TextToSpeechService {
+
+    private final File audioDir;
+
+    public TextToSpeechService() {
+        this.audioDir = new File("audio");
+        if (!audioDir.exists()) {
+            audioDir.mkdirs();
+        }
+    }
+
+    public String synthesizeToFile(String text,
+                                   String languageCode,
+                                   String voiceName,
+                                   double speakingRate,
+                                   double pitch,
+                                   String audioEncodingStr) throws Exception {
+
+        // Select correct encoding
+        AudioEncoding encoding = "WAV".equalsIgnoreCase(audioEncodingStr)
+                ? AudioEncoding.LINEAR16
+                : AudioEncoding.MP3;
+
+        try (TextToSpeechClient client = TextToSpeechClient.create()) {
+
+            // Text input
+            SynthesisInput input = SynthesisInput.newBuilder()
+                    .setText(text)
+                    .build();
+
+            // Voice settings
+            VoiceSelectionParams.Builder voiceBuilder = VoiceSelectionParams.newBuilder()
+                    .setLanguageCode(languageCode);
+
+            if (voiceName != null && !voiceName.isBlank()) {
+                voiceBuilder.setName(voiceName);
+            }
+
+            VoiceSelectionParams voice = voiceBuilder.build();
+
+            // Audio format settings
+            AudioConfig audioConfig = AudioConfig.newBuilder()
+                    .setAudioEncoding(encoding)
+                    .setSpeakingRate((float) speakingRate)
+                    .setPitch((float) pitch)
+                    .build();
+
+            // Generate audio
+            SynthesizeSpeechResponse response =
+                    client.synthesizeSpeech(input, voice, audioConfig);
+
+            ByteString audioContents = response.getAudioContent();
+
+            // Determine file extension
+            String extension = (encoding == AudioEncoding.MP3) ? "mp3" : "wav";
+
+            // Unique output filename
+            String fileName = "tts-" + Instant.now().toEpochMilli() + "." + extension;
+
+            File outputFile = new File(audioDir, fileName);
+
+            // Save audio to file
+            try (FileOutputStream fos = new FileOutputStream(outputFile)) {
+                fos.write(audioContents.toByteArray());
+            }
+
+            // Try to preserve permissions (Linux only)
+            try {
+                Files.setPosixFilePermissions(
+                        outputFile.toPath(),
+                        Files.getPosixFilePermissions(outputFile.toPath())
+                );
+            } catch (Exception ignored) {}
+
+            return fileName;
+        }
+    }
+
+    public File getAudioFile(String fileName) {
+        File file = new File(audioDir, fileName);
+        return file.exists() ? file : null;
+    }
+}

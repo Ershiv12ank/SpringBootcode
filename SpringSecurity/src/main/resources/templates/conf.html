@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bolo Shree Radhy</title>
+  <style>
+    /* Reset & background */
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top left, #ffdde1, #ee9ca7, #fad0c4);
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+    }
+
+    /* Poster container */
+    .poster {
+      position: relative;
+      width: 90%;
+      max-width: 850px;
+      border-radius: 25px;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+      border: 3px solid #fff;
+    }
+
+    /* Image styling */
+    .poster img {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: brightness(80%) saturate(120%);
+      transition: transform 10s ease;
+    }
+
+    /* Zoom effect on hover */
+    .poster:hover img {
+      transform: scale(1.1);
+    }
+
+    /* Glowing text overlay */
+    .text {
+      position: absolute;
+      bottom: 40px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 60px;
+      font-weight: bold;
+      font-family: 'Brush Script MT', cursive;
+      color: #fff;
+      text-shadow: 0 0 10px #ff00ff, 0 0 20px #ffd700, 0 0 30px #ff1493, 0 0 40px #ff69b4;
+      animation: glow 2.5s ease-in-out infinite alternate;
+      letter-spacing: 3px;
+    }
+
+    /* Glowing animation */
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 10px #ff99cc, 0 0 20px #ffcc00, 0 0 30px #ff66cc;
+      }
+      to {
+        text-shadow: 0 0 25px #ff33cc, 0 0 45px #ffff66, 0 0 60px #ff6699;
+      }
+    }
+
+    /* Optional top text aura */
+    .aura {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle, rgba(255,255,255,0.2), transparent 70%);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="poster">
+    <img src="krishna-radha.jpg" alt="Radha Krishna">
+    <div class="aura"></div>
+    <div class="text">🌸 Bolo Shree Radhy 🌸</div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+package com.example.request.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import com.example.request.Service.AppService;
+import com.example.request.entity.AppUser;
+
+@Controller
+public class AppController {
+
+    @Autowired
+    private AppService appService;
+
+    @GetMapping("/")
+    public String home() {
+        return "index";
+    }
+
+    @GetMapping("/login")
+    public String loginPage() {
+        return "login";
+    }
+
+    @PostMapping("/userlogin")
+    public String login(@RequestParam("uname") String name,
+                        @RequestParam("upassword") String password) {
+
+        AppUser user = appService.getByName(name);
+
+        if (user != null) {
+            if (user.getPassword().equals(password)) {
+                return "welcome"; 
+            } 
+            return "invalid"; 
+        }
+
+        return "credintial";  
+    }
+
+    @PostMapping("/register")
+    public String register(
+            @RequestParam("uname") String name,
+            @RequestParam("ucity") String city,
+            @RequestParam("umail") String email,
+            @RequestParam("uphone") String phone,
+            @RequestParam("upassword") String password
+    ) {
+
+        AppUser user = new AppUser(name, city, email, phone, password);
+
+        AppUser savedUser = appService.register(user);
+
+        if (savedUser != null) {
+            return "login"; 
+        } else {
+            return "index"; 
+        }
+    }
+}

@@ -1,0 +1,14 @@
+@Service
+public class AppService {
+
+    @Autowired
+    private AppRepository repo;
+
+    public AppUser register(AppUser user) {
+        return repo.save(user);
+    }
+
+    public AppUser getByName(String name) {
+        return repo.findByName(name);
+    }
+}

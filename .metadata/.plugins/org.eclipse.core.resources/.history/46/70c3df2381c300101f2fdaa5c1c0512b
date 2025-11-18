@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1>Login Page</h1>
+
+<form action="/userlogin" method="get">
+    <label>Username:</label>
+    <input type="text" name="uname" required>
+
+    <label>Password:</label>
+    <input type="password" name="upassword" required>
+
+    <button type="submit">Login</button>
+</form>
+
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Register</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #4b79a1, #283e51);
+        padding: 20px;
+    }
+
+    .form-container {
+        width: 100%;
+        max-width: 420px;
+        background: rgba(255, 255, 255, 0.12);
+        padding: 35px 40px;
+        border-radius: 15px;
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+        animation: fadeIn 1s ease-out;
+        color: #fff;
+    }
+
+    .form-container h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        font-size: 28px;
+        font-weight: bold;
+    }
+
+    label {
+        display: block;
+        font-size: 15px;
+        margin-top: 12px;
+        margin-bottom: 5px;
+        color: #f3f3f3;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        outline: none;
+        border-radius: 8px;
+        margin-bottom: 5px;
+        background: rgba(255, 255, 255, 0.15);
+        color: white;
+        font-size: 15px;
+    }
+
+    input::placeholder {
+        color: rgba(255, 255, 255, 0.6);
+    }
+
+    input[type="submit"] {
+        width: 100%;
+        background: #ffffff;
+        color: #283e51;
+        padding: 12px;
+        margin-top: 20px;
+        font-size: 17px;
+        font-weight: bold;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        transition: 0.2s ease-in-out;
+    }
+
+    input[type="submit"]:hover {
+        background: #e8e8e8;
+    }
+
+    p {
+        margin-top: 15px;
+        text-align: center;
+        color: #fff;
+        font-size: 15px;
+    }
+
+    a {
+        color: #ffdd91;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+</head>
+
+<body>
+    <div class="form-container">
+        <h2>Create Account</h2>
+
+        <form action="/register" method="post">
+
+            <label>Name:</label>
+            <input type="text" name="uname" placeholder="Enter your full name" required>
+
+            <label>City:</label>
+            <input type="text" name="ucity" placeholder="Enter your city" required>
+
+            <label>Email:</label>
+            <input type="email" name="umail" placeholder="Enter your email" required>
+
+            <label>Phone:</label>
+            <input type="text" name="uphone" placeholder="Enter your phone" required>
+
+            <label>Password:</label>
+            <input type="password" name="upassword" placeholder="Enter your password" required>
+
+            <input type="submit" value="Sign Up">
+        </form>
+
+        <p>Already Registered? <a href="http://localhost:9090/login">Sign In</a></p>
+    </div>
+</body>
+</html>

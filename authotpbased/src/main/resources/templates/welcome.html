@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        background: linear-gradient(135deg, #4b79a1, #283e51);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .welcome-box {
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(10px);
+        padding: 40px 50px;
+        text-align: center;
+        border-radius: 15px;
+        max-width: 500px;
+        width: 100%;
+        color: white;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        border: 1px solid rgba(255,255,255,0.18);
+        animation: fadeIn 1.2s ease-out;
+    }
+
+    .welcome-box h1 {
+        font-size: 40px;
+        margin-bottom: 15px;
+        font-weight: bold;
+    }
+
+    .welcome-box p {
+        font-size: 17px;
+        opacity: 0.9;
+        line-height: 1.5;
+        margin-bottom: 25px;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 12px 25px;
+        font-size: 16px;
+        background: white;
+        color: #283e51;
+        border-radius: 8px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.2s ease-in-out;
+    }
+
+    .btn:hover {
+        background: #eaeaea;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+</head>
+<body>
+
+    <div class="welcome-box">
+        <h1>Welcome 👋</h1>
+        <p>
+            We're glad to have you here. Explore the page, discover new things, and begin your journey with us.
+        </p>
+        <a href="#" class="btn">Get Started</a>
+    </div>
+
+</body>
+</html>

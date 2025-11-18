@@ -1,0 +1,35 @@
+spring.application.name=tts-app1
+server.port=9090
+
+# ===========================
+# H2 Database Configuration
+# ===========================
+spring.h2.console.enabled=true
+spring.h2.console.path=/h2-console
+
+spring.datasource.url=jdbc:h2:file:./data/ttsdb
+spring.datasource.driverClassName=org.h2.Driver
+spring.datasource.username=sa
+spring.datasource.password=
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=false
+
+# ===========================
+# Logging
+# ===========================
+logging.level.org.springframework=INFO
+logging.level.com.example=DEBUG
+
+# ===========================
+# File Upload (Optional for TTS output)
+# ===========================
+spring.servlet.multipart.max-file-size=20MB
+spring.servlet.multipart.max-request-size=20MB
+
+# ===========================
+# Google Cloud Text-to-Speech
+# ===========================
+# If using GOOGLE_APPLICATION_CREDENTIALS environment variable, no need to set here.
+# If you want to load key.json from resources folder, uncomment this:
+# GOOGLE_APPLICATION_CREDENTIALS=classpath:google-key.json

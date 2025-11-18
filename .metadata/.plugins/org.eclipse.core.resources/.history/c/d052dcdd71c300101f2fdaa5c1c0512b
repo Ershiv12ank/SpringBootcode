@@ -1,0 +1,23 @@
+package com.example.request.Service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.example.request.Repository.AppRepository;
+import com.example.request.entity.AppUser;
+
+@Service
+public class AppService {
+	
+	@Autowired
+	AppRepository repo;
+	
+	public AppUser regester(AppUser user) {
+		return repo.save(user);
+	}
+	
+	public AppUser getByName(String name) {
+		return repo.findbyName(name);
+	}
+
+}

@@ -1,0 +1,5 @@
+package com.example.tts.model;
+
+public class TtsRecord {
+
+}

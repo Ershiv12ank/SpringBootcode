@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Percentage Calculator</title>
+  <style>
+    /* Background animation */
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(-45deg, #74ebd5, #ACB6E5, #ffecd2, #fcb69f);
+      background-size: 400% 400%;
+      animation: gradientMove 10s ease infinite;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .calculator {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      padding: 30px 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+      width: 340px;
+      text-align: center;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+    }
+
+    .calculator:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    h2 {
+      color: #222;
+      margin-bottom: 25px;
+      font-size: 24px;
+      letter-spacing: 1px;
+      text-shadow: 0 1px 3px rgba(255, 255, 255, 0.4);
+    }
+
+    p {
+      color: #222;
+      font-size: 16px;
+      margin: 10px 0;
+      background: rgba(255,255,255,0.6);
+      padding: 8px 12px;
+      border-radius: 8px;
+      transition: background 0.3s ease, transform 0.2s ease;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    p:hover {
+      background: rgba(255,255,255,0.9);
+      transform: scale(1.03);
+    }
+
+    strong {
+      color: #2E7D32;
+    }
+
+    input[type="number"] {
+      width: 85%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 2px solid #bbb;
+      border-radius: 8px;
+      font-size: 16px;
+      color: #333;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    input[type="number"]:focus {
+      border-color: #4CAF50;
+      box-shadow: 0 0 10px rgba(76, 175, 80, 0.4);
+      outline: none;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(45deg, #4CAF50, #81C784);
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    button:hover {
+      background: linear-gradient(45deg, #66BB6A, #43A047);
+      transform: scale(1.07);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    }
+
+    .result {
+      margin-top: 25px;
+      font-weight: bold;
+      font-size: 20px;
+      color: #222;
+      background: rgba(255,255,255,0.85);
+      padding: 10px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      border: 1px solid #ddd;
+    }
+
+    /* Glow effect animation for result */
+    @keyframes glow {
+      0% { box-shadow: 0 0 10px #4CAF50; }
+      50% { box-shadow: 0 0 20px #81C784; }
+      100% { box-shadow: 0 0 10px #4CAF50; }
+    }
+
+    .result:hover {
+      animation: glow 1.5s infinite;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculator">
+    <h2>✨ Percentage Calculator ✨</h2>
+    <form action="/per" method="get">
+      <p><strong>Name:</strong> <span th:text="${name}">John Doe</span></p>
+      <p><strong>Roll No:</strong> <span th:text="${rollno}">101</span></p>
+      <p><strong>Mark 1:</strong> <span th:text="${mark1}">85</span></p>
+      <p><strong>Mark 2:</strong> <span th:text="${mark2}">90</span></p>
+      <p><strong>Mark 3:</strong> <span th:text="${mark3}">88</span></p>
+      <p class="result"><strong>Percentage:</strong> <span th:text="${percent}">87.6%</span></p>
+    </form>
+  </div>
+
+</body>
+</html>

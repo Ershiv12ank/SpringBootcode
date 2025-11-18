@@ -1,0 +1,22 @@
+@GetMapping("/auth")
+public String verified(@RequestParam("username") String username,
+                       @RequestParam("password") String password) {
+
+    Student std = stdser.findByUsername(username);
+
+    if (std == null) {
+        return "User not found";
+    }
+
+    if (std.getUsername().equals(username) && std.getPassword().equals(password)) {
+
+        if (std.getRole().equals("Admin")) {
+            return "Admin page";
+        } else {
+            return "User";
+        }
+
+    } else {
+        return "Invalid user";
+    }
+}

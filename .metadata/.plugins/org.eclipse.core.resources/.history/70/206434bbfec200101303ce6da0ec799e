@@ -1,0 +1,61 @@
+package com.example.tts.service;
+
+import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
+import com.google.cloud.texttospeech.v1.*;
+import org.springframework.stereotype.Service;
+
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+@Service
+public class TextToSpeechService {
+
+    private static final String CREDENTIAL_PATH = "D:/jar/tts-app.json";
+
+    public String synthesizeToFile(String text, String voiceName, String languageCode, float pitch, float rate) throws Exception {
+
+        // Load credentials manually (NO need for env variable now)
+        GoogleCredentials credentials = GoogleCredentials.fromStream(new FileInputStream(CREDENTIAL_PATH));
+
+        TextToSpeechSettings settings = TextToSpeechSettings.newBuilder()
+                .setCredentialsProvider(FixedCredentialsProvider.create(credentials))
+                .build();
+
+        try (TextToSpeechClient textToSpeechClient = TextToSpeechClient.create(settings)) {
+
+            // Input Text
+            SynthesisInput input = SynthesisInput.newBuilder()
+                    .setText(text)
+                    .build();
+
+            // Voice Selection
+            VoiceSelectionParams voice = VoiceSelectionParams.newBuilder()
+                    .setLanguageCode(languageCode)
+                    .setName(voiceName)
+                    .build();
+
+            // Audio Config
+            AudioConfig audioConfig = AudioConfig.newBuilder()
+                    .setAudioEncoding(AudioEncoding.MP3)
+                    .setPitch(pitch)
+                    .setSpeakingRate(rate)
+                    .build();
+
+            // Generate Audio
+            SynthesizeSpeechResponse response = textToSpeechClient.synthesizeSpeech(input, voice, audioConfig);
+
+            byte[] audioContents = response.getAudioContent().toByteArray();
+
+            // Save File
+            String fileName = "tts_output_" + System.currentTimeMillis() + ".mp3";
+            Path outputPath = Path.of("audio", fileName);
+            Files.createDirectories(outputPath.getParent());
+            Files.write(outputPath, audioContents);
+
+            return fileName;
+        }
+    }
+}

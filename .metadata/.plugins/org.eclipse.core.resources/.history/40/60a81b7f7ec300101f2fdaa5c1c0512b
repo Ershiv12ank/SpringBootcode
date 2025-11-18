@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<form action="/userlogin" method = "post">
+   <label>Email:</label><input type="email" name = "urmail"placeholder="Enter your email:" required/>
+   <label>Password:</label><input type="password" name = "upassword"placeholder="Enter your pasword:" required/>
+   <input type="submit" value = "Sign In"/>
+</form>
+
+<p>New User: </p> <a href="http:localhost/9090/index.html"> Regester</a>
+
+</body>
+</html>

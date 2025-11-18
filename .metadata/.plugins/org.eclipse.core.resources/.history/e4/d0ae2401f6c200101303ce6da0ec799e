@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+
+<form action="/register" method="post">
+<label>Name:</label><input type="text" name = "uname"placeholder="Enter your Full name:" required/>
+<label>City:</label><input type="text" name = "ucity"placeholder="Enter your city:" required/>
+<label>Email:</label><input type="email" name = "urmail"placeholder="Enter your email:" required/>
+<label>Phone:</label><input type="text" name = "uphone"placeholder="Enter your phone:" required/>
+<label>Password:</label><input type="password" name = "upassword"placeholder="Enter your pasword:" required/>
+<input type="submit" value = "Sign Up"/>
+</form>
+
+<p>Already Regester <a href ="localhost:9090/login">Sign In</a></p>
+</body>
+</html>

@@ -1,0 +1,5 @@
+package com.example.tts.service;
+
+public class TextToSpeechService {
+
+}

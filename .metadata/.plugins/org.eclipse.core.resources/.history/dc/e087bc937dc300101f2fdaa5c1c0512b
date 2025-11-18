@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Welcome — Hello there!</title>
+
+  <!-- Google Font (optional, lightweight) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1: #0f172a;         /* deep navy */
+      --bg2: #0f4c81;         /* blue */
+      --accent: #ffb86b;      /* warm accent */
+      --muted: rgba(255,255,255,0.7);
+      --glass: rgba(255,255,255,0.06);
+      --card: rgba(255,255,255,0.03);
+      --radius: 16px;
+      --max-width: 1100px;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      min-height:100%;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(15,76,129,0.18), transparent 6%),
+                  radial-gradient(800px 400px at 90% 90%, rgba(255,184,107,0.06), transparent 6%),
+                  linear-gradient(180deg,var(--bg1) 0%, #071024 50%);
+      color: #e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:40px;
+    }
+
+    .container{
+      width:100%;
+      max-width:var(--max-width);
+      display:grid;
+      grid-template-columns: 1fr 460px;
+      gap:36px;
+      align-items:center;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius: calc(var(--radius) + 8px);
+      padding:36px;
+      box-shadow: 0 10px 40px rgba(2,6,23,0.6);
+      border: 1px solid rgba(255,255,255,0.04);
+      backdrop-filter: blur(6px);
+    }
+
+    /* Responsive */
+    @media (max-width:980px){
+      .container{ grid-template-columns: 1fr; padding:28px; gap:22px; }
+      .hero-art{ order:-1; width:100%; height:260px;}
+    }
+
+    /* Left: text */
+    .hero{
+      padding: 10px 6px;
+    }
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      background:var(--glass);
+      color:var(--muted);
+      padding:6px 10px;
+      border-radius:999px;
+      font-weight:600;
+      font-size:13px;
+      width:fit-content;
+      box-shadow: 0 4px 18px rgba(2,6,23,0.4);
+      margin-bottom:18px;
+    }
+    .eyebrow .dot{
+      width:10px;height:10px;border-radius:50%;
+      background:linear-gradient(135deg,#ffd87f,#ff9b6b);
+      box-shadow:0 2px 8px rgba(255,155,107,0.3);
+    }
+
+    h1{
+      margin:0 0 12px 0;
+      font-size: clamp(28px, 3.6vw, 44px);
+      line-height:1.02;
+      letter-spacing: -0.02em;
+      font-weight:800;
+      color: #ffffff;
+      text-shadow: 0 6px 26px rgba(15,76,129,0.25);
+    }
+
+    p.lead{
+      margin:0 0 22px 0;
+      color:var(--muted);
+      font-size:16px;
+      line-height:1.5;
+      max-width:70ch;
+    }
+
+    .actions{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .btn{
+      appearance:none;
+      border:0;
+      background:linear-gradient(90deg, rgba(255,184,107,0.95), rgba(255,121,85,0.95));
+      color:#081226;
+      padding:12px 18px;
+      font-weight:700;
+      border-radius:12px;
+      cursor:pointer;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      box-shadow: 0 8px 30px rgba(255,121,85,0.12), inset 0 -2px 0 rgba(0,0,0,0.06);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .btn:active{ transform: translateY(1px) }
+    .btn:hover{ transform: translateY(-4px); box-shadow: 0 18px 50px rgba(255,121,85,0.12); }
+
+    .btn.secondary{
+      background:transparent;
+      color:var(--muted);
+      padding:10px 14px;
+      border:1px solid rgba(255,255,255,0.06);
+      box-shadow:none;
+    }
+    .metrics{
+      display:flex;
+      gap:14px;
+      margin-top:22px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .metric{
+      background:var(--card);
+      padding:10px 14px;
+      border-radius:12px;
+      min-width:100px;
+      text-align:center;
+      box-shadow: 0 6px 20px rgba(2,6,23,0.35);
+    }
+    .metric .num{ font-weight:800; font-size:18px; color:#fff; }
+    .metric .lbl{ font-size:12px; color:var(--muted); margin-top:4px; }
+
+    /* Right: art / card */
+    .hero-art{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius: calc(var(--radius) - 6px);
+      padding:22px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      align-items:stretch;
+      box-shadow: 0 12px 38px rgba(2,6,23,0.5);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    .card-top{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .avatar{
+      width:64px;height:64px;border-radius:12px;
+      background: linear-gradient(135deg,#0ea5e9,#7c3aed);
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:20px;
+      box-shadow: 0 8px 24px rgba(124,58,237,0.12);
+      flex-shrink:0;
+    }
+    .card-title{
+      flex:1;
+    }
+    .card-title h3{ margin:0; font-size:16px; font-weight:700; color:#fff; }
+    .card-title p{ margin:4px 0 0 0; font-size:13px; color:var(--muted); }
+
+    .preview{
+      margin-top:8px;
+      border-radius:12px;
+      overflow:hidden;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));
+      padding:12px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .preview .info{
+      flex:1;
+    }
+    .preview h4{ margin:0 0 6px 0; font-size:15px; color:#fff; }
+    .preview p{ margin:0; font-size:13px; color:var(--muted) }
+
+    .hex{
+      width:82px;height:82px;background:
+        linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border-radius:12px;
+      display:grid;place-items:center;
+      font-weight:800;font-size:20px;color:#fff;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.5);
+    }
+
+    /* subtle animated floating background shapes */
+    .floating-shape{
+      position:absolute;
+      filter: blur(36px);
+      opacity:0.08;
+      pointer-events:none;
+      transform: translateZ(0);
+      mix-blend-mode:screen;
+    }
+    .shape-1{ width:420px;height:420px; background: radial-gradient(circle at 30% 30%, #6ee7b7, transparent 15%); left: -60px; top: -120px; }
+    .shape-2{ width:240px;height:240px; background: radial-gradient(circle at 30% 30%, #60a5fa, transparent 15%); right: -40px; bottom:-80px;}
+
+    /* small footer */
+    .small{
+      margin-top:12px;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    /* entrance animations */
+    .fade-up{ transform-origin:center; opacity:0; transform: translateY(12px) scale(.995); animation: fadeUp .8s cubic-bezier(.2,.9,.25,1) forwards; }
+    .stagger-1{ animation-delay:0.05s }
+    .stagger-2{ animation-delay:0.12s }
+    .stagger-3{ animation-delay:0.18s }
+    @keyframes fadeUp{
+      to{ opacity:1; transform: translateY(0) scale(1) }
+    }
+  </style>
+</head>
+<body>
+  <!-- Decorative floating shapes -->
+  <div class="floating-shape shape-1" aria-hidden="true"></div>
+  <div class="floating-shape shape-2" aria-hidden="true"></div>
+
+  <main class="container" role="main" aria-labelledby="welcome-heading">
+    <section class="hero">
+      <div class="eyebrow fade-up stagger-1" aria-hidden="true">
+        <span class="dot" aria-hidden="true"></span>
+        Welcome
+      </div>
+
+      <h1 id="welcome-heading" class="fade-up stagger-2">
+        Hello — Welcome to your new beginning.
+      </h1>
+
+      <p class="lead fade-up stagger-3">
+        A simple, warm place to start: find inspiration, build momentum, and take the next small step.
+        This page is responsive, accessible, and ready to be customized for your project or brand.
+      </p>
+
+      <div class="actions fade-up" style="animation-delay:.28s">
+        <button class="btn" onclick="handlePrimary()" aria-label="Get started">
+          Get started
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <button class="btn secondary" onclick="handleDemo()" aria-label="See demo">Live demo</button>
+      </div>
+
+      <div class="metrics fade-up" style="animation-delay:.34s" aria-hidden="true">
+        <div class="metric" title="Projects built">
+          <div class="num">1.2k+</div>
+          <div class="lbl">projects</div>
+        </div>
+        <div class="metric" title="Happy users">
+          <div class="num">28k</div>
+          <div class="lbl">users</div>
+        </div>
+        <div class="metric" title="Avg rating">
+          <div class="num">4.9★</div>
+          <div class="lbl">rating</div>
+        </div>
+      </div>
+
+      <div class="small" style="opacity:.9">Tip: Press <kbd>G</kbd> to quickly start the guided tour.</div>
+    </section>
+
+    <aside class="hero-art fade-up" aria-label="Preview card">
+      <div class="card-top">
+        <div class="avatar" aria-hidden="true">WP</div>
+        <div class="card-title">
+          <h3>Welcome Panel</h3>
+          <p>Overview & quick actions</p>
+        </div>
+        <div style="color:var(--muted); font-weight:600;">v1.0</div>
+      </div>
+
+      <div class="preview" role="region" aria-label="New features preview">
+        <div class="info">
+          <h4>Today's highlight</h4>
+          <p>Beautiful templates, elegant components, and a responsive layout ready for your content.</p>
+        </div>
+        <div class="hex" aria-hidden="true">+</div>
+      </div>
+
+      <div style="display:flex; gap:10px; align-items:center; margin-top:6px;">
+        <div style="flex:1; padding:10px; border-radius:10px; background:linear-gradient(90deg, rgba(255,255,255,0.02), transparent);">
+          <strong style="display:block; font-size:14px;">Quick links</strong>
+          <nav style="margin-top:6px; display:flex; gap:8px; flex-wrap:wrap;">
+            <a href="#" style="font-size:13px; color:var(--muted); text-decoration:none;">Docs</a>
+            <a href="#" style="font-size:13px; color:var(--muted); text-decoration:none;">Tutorial</a>
+            <a href="#" style="font-size:13px; color:var(--muted); text-decoration:none;">Support</a>
+          </nav>
+        </div>
+
+        <div style="width:72px; display:grid; place-items:center;">
+          <button class="btn" style="padding:8px 10px; font-size:13px;" onclick="alert('Demo action')">Try</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    // Small interactive niceties
+    function handlePrimary(){
+      alert("Welcome! Customize this CTA to link where you'd like — onboarding, signup, or a tour.");
+    }
+    function handleDemo(){
+      alert("Live demo: imagine a short interactive tour here. Replace with a modal or link.");
+    }
+
+    // Quick keyboard shortcut for demo (G)
+    document.addEventListener('keydown', (e) => {
+      if (e.key.toLowerCase() === 'g') {
+        handlePrimary();
+      }
+    });
+
+    // Reduce motion respect
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (prefersReduced && prefersReduced.matches) {
+      document.querySelectorAll('.fade-up').forEach(el => {
+        el.style.animation = 'none';
+        el.style.opacity = 1;
+        el.style.transform = 'none';
+      });
+    }
+  </script>
+</body>
+</html>
